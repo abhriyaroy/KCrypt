@@ -190,7 +190,9 @@ class KCryptIos(
 
 var kCryptInstance: KCrypt? = null
 
-actual fun getKCrypt(): KCrypt =
-  kCryptInstance ?: KCryptIos(IosPlatformHelperImpl(), KeystoreManagerImpl()).apply {
+actual fun getKCrypt() = getKCrypt(null)
+
+fun getKCrypt(keychainGroupName: String?): KCrypt =
+  kCryptInstance ?: KCryptIos(IosPlatformHelperImpl(), KeystoreManagerImpl(keychainGroupName)).apply {
     kCryptInstance = this
   }
